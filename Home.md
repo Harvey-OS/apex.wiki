@@ -2,4 +2,4 @@
 
 ### Getting Started
 
-Jump right into *[Getting Started](https://github.com/Harvey-OS/harvey/wiki/Getting-Started)* page. It contains the basics about prerequisites, code review system and accessing files.
+Jump right into *[Getting Started](https://github.com/Harvey-OS/ape/wiki/Getting-Started)* page. It contains the basics about prerequisites, code review system and accessing files.
