@@ -1,6 +1,6 @@
 #  What is this
 
-This is Plan 9 ANSI/POSIX environment for amd64 built with gcc (and soon, I hope, clang).
+This is Plan 9 ANSI/POSIX environment (APE) for amd64 built with gcc (and soon, I hope, clang).
 
 This file is a quick list of instructions to get you started quickly.
 
