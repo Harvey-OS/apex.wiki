@@ -48,45 +48,11 @@ You can build libs separately typing make inside every directory lib or even ins
 
 Once building is complete, you can boot Harvey (see its wiki).
 
-Rules and tricks to patch commits or fix code with gerrithub repo are the same as in Harvey repo. (One more time see Harvey's wiki).
+Rules and tricks to patch commits or fix code with gerrithub repo are the same as in Harvey's repo. (One more time see Harvey's wiki).
 More information on using Gerrit can be found on the gerrithub.io website.
 
 
-Getting go9p to serve your files
+Running your programs
 ================================
 
-This instructions are for having a file server to Harvey from another machine, in order to test ANSI/POSIX programs compiled with APE runtime.
-
-All of this must be done from root of the Harvey's tree repo.
-The currently recommended way of doing this is to run go9p/ufs as the file
-server for harvey. You can get go9p/ufs in the following way
-
-	cd util
-	mkdir go
-	cd go
-	export GOPATH=$(pwd)
-	go get github.com/rminnich/go9p
-	go get github.com/rminnich/go9p/ufs
-	go get github.com/rminnich/go9p
-	go install github.com/rminnich/go9p/ufs
-	cp bin/ufs ..
-
-After these, you have util/ufs, and you can use
-
-	(export HARVEY=$(pwd) && cd sys/src/9/k10 && sh ../../../../util/GO9PRUN)
-
-to boot with ufs serving the harvey directory for your harvey instance. Once
-harvey is up, you can telnet onto it with
-
-	util/telnet localhost:5555
-
-Where 5555 is forwarded to the harvey instance. This gives you a prompt 
-without any security. Once you have the prompt, you can mount the harvey
-directory as your root like this (10.0.2.2 is what qemu has as the host)
-
-	srv tcp!10.0.2.2!5640 ape
-	mount -a /srv/ape /mnt
-
-Now you can mount your APE dir to whatever, for example:
-
-	bind -a /mnt/bin /bin
+You can use the Go9p server to serving your APE programs (see Harvey's wiki). In fact, you can put your APE binaries wherever you want, into Harvey's tree or not. That includes other file servers, imported directories, binded or mounted directories, etc... Just ensure that you have in your Harvey's path the destination directory to your Harvey's APE programs. Putting inside of one of the standard directories for binaries or using bind or mount.
