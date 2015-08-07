@@ -56,3 +56,25 @@ Running your programs
 ================================
 
 You can use the Go9p server to serving your APE programs (see Harvey's wiki). In fact, you can put your APE binaries wherever you want, into Harvey's tree or not. That includes other file servers, imported directories, binded or mounted directories, etc... Just ensure that you have in your Harvey's path the destination directory to your Harvey's APE programs. Putting inside of one of the standard directories for binaries or using bind or mount.
+
+Example:
+	ajc@ajc-machine:~/source/c$ gcc -c -I /home/ajc/source/ape/amd64/include -I /home/ajc/source/ape/include -I . -mcmodel=small -O0 -fplan9-extensions -mno-red-zone -ffreestanding -fno-builtin -nostdlib -trigraphs -Wall -Wno-missing-braces -Wno-parentheses -Wno-unknown-pragmas -Wuninitialized -Wmaybe-uninitialized -g hello-posix.c
+
+	ajc@ajc-Vostro-3560:~/source/c$ ld -o hello-posix -static hello-posix.o -L /home/ajc/source/ape/amd64/lib -L /home/ajc/source/harvey/amd64/lib -e_main -lap -lc
+
+	ajc@ajc-Vostro-3560:~/source/c$ cat hello-posix.c 
+
+	#include <stdio.h>
+
+	int
+	main (void)
+	{
+		printf("Hello world from ANSI!\n");
+		return 0;
+	}
+
+	harvey@cpu% /ape/amd64/bin/hello-posix
+	Hello world from ANSI!
+
+As you can see, I have APE repo in my home, under source/ape. Note that we used -L pointing to where I have Harvey's runtime libs in order to link against libc.a (-lc). That's all you need from Harvey to compile ANSI programs to Harvey.
+After that I setup Go9p and mounted my ape repo in /ape, to test my hello world.
