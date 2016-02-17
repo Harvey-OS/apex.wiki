@@ -1,6 +1,6 @@
 #  What is this
 
-This is Plan 9 ANSI/POSIX environment (APE) for amd64 built with gcc (and soon, I hope, clang).
+This is Plan 9 ANSI/POSIX environment (APE) but for amd64, implemented to C99 and POSIX.1-2008/IEEE Std 1003.1, and built with GCC(and soon, I hope, Clang).
 
 This file is a quick list of instructions to get you started quickly.
 
@@ -8,17 +8,17 @@ This file is a quick list of instructions to get you started quickly.
 Prerequisites
 =============
 
-To build APE and play with it, you need to have git, golang, qemu, gcc,
-binutils and bison installed. And of course, a running Harvey OS to use it.
+To build APEX and play with it, you need to have git, GCC,
+binutils and (GNU)make installed. And of course, a running Harvey OS to use it.
 On a Debian, Ubuntu or other .deb system, you should be able to get going with
 
-	sudo aptitude install git golang build-essential bison qemu-system
+	sudo aptitude install git build-essential
 
 
 GERRIT
 ======
 
-Before at all, you can clone the repo wherever you want, now APE for Harvey is tree independent. So you needn't use $HARVEY/sys/src/ape and its related bin/lib/include directories anymore.
+Before at all, you can clone the repo wherever you want, now APEX for Harvey is tree independent. So you needn't use $HARVEY/sys/src/ape and its related bin/lib/include directories anymore.
 
 We use gerrithub.io for code-review. If you want to submit changes, go to
 
@@ -42,26 +42,26 @@ You're now all set, you can build the whole thing just by running
 	make
 
 which should take maybe less than a minute.
-It will build libap.a and libbsd.a only. That is all that you need to compile ANSI C programs for Harvey.
+It will build libap.a and libbsd.a only. That is all that you need to compile ANSI/POSIX C programs for Harvey.
 
-You can build libs separately typing make inside every directory lib or even inside ap lib, typing make in every directory of sources included (amd64, gen, math, plan9, posix and stdio).
+You can build libs separately typing make inside every directory lib or even inside lib/ap, typing make in every directory of sources included (amd64, gen, math, plan9, posix, stdio, stdlib, mutibyte...).
 
-Once building is complete, you can boot Harvey (see its wiki).
+Once building is complete, you can test in Harvey (see its [wiki](https://github.com/Harvey-OS/harvey/wiki)).
 
-Rules and tricks to patch commits or fix code with gerrithub repo are the same as in Harvey's repo. (One more time see Harvey's wiki).
+Rules and tricks to patch commits or fix code with gerrithub repo are the same as in Harvey's repo. (One more time see Harvey's [wiki](https://github.com/Harvey-OS/harvey/wiki)).
 More information on using Gerrit can be found on the gerrithub.io website.
 
 
 Running your programs
 ================================
 
-You can use the Go9p server to serving your APE programs (see Harvey's wiki). In fact, you can put your APE binaries wherever you want, into Harvey's tree or not. That includes other file servers, imported directories, binded or mounted directories, etc... Just ensure that you have in your Harvey's path the destination directory to your Harvey's APE programs. Putting inside of one of the standard directories for binaries or using bind or mount.
+You can use the ninep server to serving your APEX programs (see Harvey's [wiki](https://github.com/Harvey-OS/harvey/wiki)). In fact, you can put your APEX binaries wherever you want, into Harvey's tree or not. That includes other file servers, imported directories, binded or mounted directories, etc... Just ensure that you have in your Harvey's path the destination directory to your Harvey's APEX programs. Putting inside of one of the standard directories for binaries or using bind or mount.
 
 Example:
 
-	ajc@ajc-machine:~/source/c$ gcc -c -I /home/ajc/source/ape/amd64/include -I /home/ajc/source/ape/include -I . -mcmodel=small -O0 -fplan9-extensions -mno-red-zone -ffreestanding -fno-builtin -nostdlib -trigraphs -Wall -Wno-missing-braces -Wno-parentheses -Wno-unknown-pragmas -Wuninitialized -Wmaybe-uninitialized -g hello-posix.c
+	ajc@ajc-machine:~/source/c$ gcc -c -I /home/ajc/source/apex/amd64/include -I /home/ajc/source/apex/include -I . -mcmodel=small -O0 -fplan9-extensions -mno-red-zone -ffreestanding -fno-builtin -nostdlib -trigraphs -Wall -Wno-missing-braces -Wno-parentheses -Wno-unknown-pragmas -Wuninitialized -Wmaybe-uninitialized -g hello-posix.c
 
-	ajc@ajc-Vostro-3560:~/source/c$ ld -o hello-posix -static hello-posix.o -L /home/ajc/source/ape/amd64/lib -L /home/ajc/source/harvey/amd64/lib -e_main -lap -lc
+	ajc@ajc-Vostro-3560:~/source/c$ ld -o hello-posix -static hello-posix.o -L /home/ajc/source/apex/amd64/lib -L /home/ajc/source/harvey/amd64/lib -e_main -lap -lc
 
 	ajc@ajc-Vostro-3560:~/source/c$ cat hello-posix.c 
 
@@ -74,8 +74,8 @@ Example:
 		return 0;
 	}
 
-	harvey@cpu% /ape/amd64/bin/hello-posix
+	harvey@cpu% /apex/amd64/bin/hello-posix
 	Hello world from ANSI!
 
-As you can see, I have APE repo in my home, under source/ape. Note that we used -L pointing to where I have Harvey's runtime libs in order to link against libc.a (-lc). That's all you need from Harvey to compile ANSI programs to Harvey.
-After that I setup Go9p and mounted my ape repo in /ape, to test my hello world.
+As you can see, I have APEX repo in my home, under source/apex. Note that we used -L pointing to where I have Harvey's runtime libs in order to link against libc.a (-lc). That's all you need from Harvey to compile ANSI programs to Harvey.
+After that I setup ninep and mounted my APEX repo in /apex, to test my hello world.
