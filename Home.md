@@ -27,4 +27,4 @@ This way provides as well that Harvey only needs libap (with code from libbsd in
 ----
 Harvey inherited a libStdio from Plan 9. It's not clear why it exist, because it's the same implementation as lib/ap/stdio in APEX. So if you merge things from both environments, ensure you're not using libStdio or Stdio.h (note the uppercase).
 
-About porting earthling software to Harvey, check Porting programs from Unix or Linux to Harvey.
+About porting earthling software to Harvey, check [Porting programs from Unix or Linux to Harvey](https://github.com/Harvey-OS/apex/wiki/Porting-programs-from-Unix-or-Linux-to-Harvey).
