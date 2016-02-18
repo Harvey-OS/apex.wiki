@@ -1,12 +1,11 @@
-#  What is this
+###  What is this
 
 This is an implementation and a certain redesign of old Plan 9 ANSI/POSIX Environment (APE). Now APEX runs in amd64, implements C99 and POSIX.1-2008/IEEE Std 1003.1, and is built with GCC(and soon, I hope, Clang).
 
 This file is a quick list of instructions to get you started quickly.
 
 
-Prerequisites
-=============
+### Prerequisites
 
 To build APEX and play with it, you need to have git, GCC,
 binutils and (GNU)make installed. And of course, a running Harvey OS to use it.
@@ -15,8 +14,7 @@ On a Debian, Ubuntu or other .deb system, you should be able to get going with
 	sudo aptitude install git build-essential
 
 
-GERRIT
-======
+### Working with Gerrit
 
 Before at all, you can clone the repo wherever you want, now APEX for Harvey is tree independent. So you needn't use $HARVEY/sys/src/ape and its related bin/lib/include directories anymore.
 
@@ -52,8 +50,7 @@ Rules and tricks to patch commits or fix code with gerrithub repo are the same a
 More information on using Gerrit can be found on the gerrithub.io website.
 
 
-Running your programs
-================================
+### Running your programs
 
 You can use the ninep server to serving your APEX programs (see Harvey's [wiki](https://github.com/Harvey-OS/harvey/wiki)). In fact, you can put your APEX binaries wherever you want, into Harvey's tree or not. That includes other file servers, imported directories, binded or mounted directories, etc... Just ensure that you have in your Harvey's path the destination directory to your Harvey's APEX programs. Putting inside of one of the standard directories for binaries or using bind or mount.
 
