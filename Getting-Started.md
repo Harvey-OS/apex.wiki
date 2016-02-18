@@ -1,6 +1,6 @@
 #  What is this
 
-This is Plan 9 ANSI/POSIX environment (APE) but for amd64, implemented to C99 and POSIX.1-2008/IEEE Std 1003.1, and built with GCC(and soon, I hope, Clang).
+This is an implementation and a certain redesign of old Plan 9 ANSI/POSIX Environment (APE). Now APEX runs in amd64, implements C99 and POSIX.1-2008/IEEE Std 1003.1, and is built with GCC(and soon, I hope, Clang).
 
 This file is a quick list of instructions to get you started quickly.
 
@@ -22,17 +22,17 @@ Before at all, you can clone the repo wherever you want, now APEX for Harvey is 
 
 We use gerrithub.io for code-review. If you want to submit changes, go to
 
-	https://review.gerrithub.io/#/admin/projects/Harvey-OS/ape
+	https://review.gerrithub.io/#/admin/projects/Harvey-OS/apex
 
 and check out the repository from gerrithub rather than github. The clone
 command will probably look something like this:
 
-	git clone ssh://USERNAME@review.gerrithub.io:29418/Harvey-OS/ape
+	git clone ssh://USERNAME@review.gerrithub.io:29418/Harvey-OS/apex
 
 you'll need to run a few commands inside the top-level directory to get set
 up for code-review:
 
-	cd ape
+	cd apex
 	curl -Lo .git/hooks/commit-msg http://review.gerrithub.io/tools/hooks/commit-msg
 	chmod u+x .git/hooks/commit-msg
 	git config remote.origin.push HEAD:refs/for/master
