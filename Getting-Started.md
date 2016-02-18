@@ -1,6 +1,6 @@
 ###  What is this
 
-This is an implementation and a certain kind of redesign over the old Plan 9 ANSI/POSIX Environment (APE). Now APEX runs in amd64, implements C99 and POSIX.1-2008/IEEE Std 1003.1, and is built with GCC(and soon, I hope, Clang).
+This is an implementation and a certain kind of redesign over the old Plan 9 ANSI/POSIX Environment (APE). Now APEX runs in amd64, implements C99 and POSIX.1-2008/IEEE Std 1003.1, and is built with GCC (and soon, I hope, Clang).
 
 This file is a quick list of instructions to get you started quickly.
 
