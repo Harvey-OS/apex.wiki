@@ -42,23 +42,30 @@ You can use the ninep server to serving your APEX programs (see Harvey's [wiki](
 
 Example:
 
-	ajc@ajc-machine:~/source/c$ gcc -c -I /home/ajc/source/apex/amd64/include -I /home/ajc/source/apex/include -I . -O2 -mno-red-zone -ffreestanding -fno-builtin -nostdlib -nostdinc -trigraphs -Wall -Wuninitialized -g hello-posix.c
+<pre>
+ajc@ajc-machine:~/source/c$ clang -c -I /home/ajc/source/apex/amd64/include -I /home/ajc/source/apex/include -I . -O2 -mno-red-zone -ffreestanding -fno-builtin -nostdlib -nostdinc -trigraphs -Wall -Wuninitialized -g hello-posix.c
 
-	ajc@ajc-Vostro-3560:~/source/c$ ld -o hello-posix -static hello-posix.o -L /home/ajc/source/apex/amd64/lib -L /home/ajc/source/harvey/amd64/lib -e_main -lap -lc
+ajc@ajc-Vostro-3560:~/source/c$ ld -o hello-posix -static hello-posix.o /home/ajc/source/apex/amd64/lib/crt1.o /home/ajc/source/apex/amd64/lib/crti.o /home/ajc/source/apex/amd64/lib/crtn.o -L /home/ajc/source/apex/amd64/lib -L /home/ajc/source/harvey/amd64/lib -lap -lc
+</pre>
 
-	ajc@ajc-Vostro-3560:~/source/c$ cat hello-posix.c 
+The program:
 
-	#include <stdio.h>
+```c
+#include <stdio.h>
 
-	int
-	main (void)
-	{
-		printf("Hello world from ANSI!\n");
-		return 0;
-	}
+int
+main (void)
+{
+	printf("Hello world from ANSI!\n");
+	return 0;
+}
+```
+Result:
 
 	harvey@cpu% /apex/amd64/bin/hello-posix
 	Hello world from ANSI!
 
-As you can see, I have APEX repo in my home, under source/apex. Note that we used -L pointing to where I have Harvey's runtime libs in order to link against libc.a (-lc). That's all you need from Harvey to compile ANSI programs to Harvey.
+
+As you can see, I have APEX repo in my home, under source/apex. Note that we used -L pointing to where I have Harvey's runtime libs in order to link against libc.a (-lc). Also look at those startup files explicitly indicated in command line: this task will be done for clang/gcc driver natively in Harvey (crti and crtn are por C++ constructors/destructors, not cover here for now), so for cross-compiling just try to make an script for yourself which could do this for you in Linux.
+That's all you need from Harvey to compile ANSI programs to Harvey.
 After that I setup ninep and mounted my APEX repo in /apex, to test my hello world.
