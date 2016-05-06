@@ -1,53 +1,39 @@
 ###  What is this
 
-This is an implementation and a certain kind of redesign over the old Plan 9 ANSI/POSIX Environment (APE). Now APEX runs in amd64, implements C99 and POSIX.1-2008/IEEE Std 1003.1, and is built with GCC (and soon, I hope, Clang).
+This is an implementation and a certain kind of redesign over the old Plan 9 ANSI/POSIX Environment (APE). Now APEX runs in amd64, implements C99 and POSIX.1-2008/IEEE Std 1003.1, and is built mainly with Clang, though it's suitable to be built with GCC too.
 
 This file is a quick list of instructions to get you started quickly.
 
 
 ### Prerequisites
 
-To build APEX and play with it, you need to have git, GCC,
-binutils and (GNU)make installed. And of course, a running Harvey OS to use it.
+To build APEX and play with it, you need to have git, Clang or GCC,
+binutils and (GNU) make installed. And of course, a running Harvey OS to use it.
 On a Debian, Ubuntu or other .deb system, you should be able to get going with
 
 	sudo aptitude install git build-essential
 
 
-### Working with Gerrit
+### Working with GitHub
 
-Before at all, you can clone the repo wherever you want, now APEX for Harvey is tree independent. So you needn't use $HARVEY/sys/src/ape and its related bin/lib/include directories anymore.
+Before at all, you can clone the repo wherever you want, now APEX for Harvey is tree independent. So you needn't use anything like $HARVEY/sys/src/apex and its related bin/lib/include directories anymore.
 
-We use gerrithub.io for code-review. If you want to submit changes, go to
+We use GitHub pull-request method for code-review as in Harvey main GitHub repository. So check this if you want to submit pull requests:
 
-	https://review.gerrithub.io/#/admin/projects/Harvey-OS/apex
+- [Sending a patch](https://github.com/Harvey-OS/harvey/blob/master/CONTRIBUTING.md)
 
-and check out the repository from gerrithub rather than github. The clone
-command will probably look something like this:
+Assuming you cloned the repo in your machine, it's now all set. You can build the whole thing just by running
 
-	git clone ssh://USERNAME@review.gerrithub.io:29418/Harvey-OS/apex
-
-you'll need to run a few commands inside the top-level directory to get set
-up for code-review:
-
-	cd apex
-	curl -Lo .git/hooks/commit-msg http://review.gerrithub.io/tools/hooks/commit-msg
-	chmod u+x .git/hooks/commit-msg
-	git config remote.origin.push HEAD:refs/for/master
-
-You're now all set, you can build the whole thing just by running
-
-	make
+	APEX=`pwd` OS=linux ARCH=amd64 make
 
 which should take maybe less than a minute.
-It will build libap.a and libbsd.a only. That is all that you need to compile ANSI/POSIX C programs for Harvey.
+It will build libap.a only. That is all that you need to compile ANSI/POSIX C programs for Harvey.
 
-You can build libs separately typing make inside every directory lib or even inside lib/ap, typing make in every directory of sources included (amd64, gen, math, plan9, posix, stdio, stdlib, mutibyte...).
+You can build libap internal parts separately setting up APEX variable to top of the tree, OS and ARCH properly and typing make inside every directory of sources included (amd64, gen, math, plan9, posix, stdio, stdlib, mutibyte...).
 
 Once building is complete, you can test in Harvey (see its [wiki](https://github.com/Harvey-OS/harvey/wiki)).
 
-Rules and tricks to patch commits or fix code with gerrithub repo are the same as in Harvey's repo. (One more time see Harvey's [wiki](https://github.com/Harvey-OS/harvey/wiki)).
-More information on using Gerrit can be found on the gerrithub.io website.
+Rules and tricks to patch commits or fix code with GitHub pull-request method are the same as in Harvey's repo. (One more time see Harvey's [wiki](https://github.com/Harvey-OS/harvey/wiki)).
 
 
 ### Running your programs
@@ -56,7 +42,7 @@ You can use the ninep server to serving your APEX programs (see Harvey's [wiki](
 
 Example:
 
-	ajc@ajc-machine:~/source/c$ gcc -c -I /home/ajc/source/apex/amd64/include -I /home/ajc/source/apex/include -I . -mcmodel=small -O0 -fplan9-extensions -mno-red-zone -ffreestanding -fno-builtin -nostdlib -trigraphs -Wall -Wno-missing-braces -Wno-parentheses -Wno-unknown-pragmas -Wuninitialized -Wmaybe-uninitialized -g hello-posix.c
+	ajc@ajc-machine:~/source/c$ gcc -c -I /home/ajc/source/apex/amd64/include -I /home/ajc/source/apex/include -I . -O2 -mno-red-zone -ffreestanding -fno-builtin -nostdlib -nostdinc -trigraphs -Wall -Wuninitialized -g hello-posix.c
 
 	ajc@ajc-Vostro-3560:~/source/c$ ld -o hello-posix -static hello-posix.o -L /home/ajc/source/apex/amd64/lib -L /home/ajc/source/harvey/amd64/lib -e_main -lap -lc
 
