@@ -33,7 +33,7 @@ You can build libap internal parts separately setting up APEX variable to top of
 
 Once building is complete, you can test in Harvey (see its [wiki](https://github.com/Harvey-OS/harvey/wiki)).
 
-Rules and tricks to patch commits or fix code with GitHub pull-request method are the same as in Harvey's repo. (One more time see Harvey's [wiki](https://github.com/Harvey-OS/harvey/wiki)).
+Rules and tricks to patching, committing or fixing code with GitHub pull-request method are the same like with Harvey's main repo. (One more time see Harvey's [wiki](https://github.com/Harvey-OS/harvey/wiki)).
 
 
 ### Running your programs
