@@ -68,4 +68,4 @@ Result:
 
 As you can see, I have APEX repo in my home, under source/apex. Note that we used -L pointing to where I have Harvey's runtime libs in order to link against libc.a (-lc). Also look at those startup files explicitly indicated in command line: this task will be done for clang/gcc driver natively in Harvey (crt.i and crt.n are por C++ constructors/destructors, not covered here for now), so for cross-compiling just try to make an script for yourself which could do this for you in Linux.
 That's all you need to compile ANSI/POSIX programs for Harvey.
-After that I setup `ufs` and mounted my APEX repo in /apex, to test my `hello world`.
+After that I setup `ufs` and mounted my APEX repo in `/apex`, to test my `hello world`.
