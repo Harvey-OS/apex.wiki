@@ -1,6 +1,6 @@
 ###  What is this
 
-This is an implementation and a certain kind of redesign over the old Plan 9 ANSI/POSIX Environment (APE). Now APEX runs in amd64, implements C99 and POSIX.1-2008/IEEE Std 1003.1, and is built mainly with Clang, though it's suitable to be built with GCC too.
+This is an implementation and a certain kind of redesign over the old Plan 9 ANSI/POSIX Environment ([APE](http://9p.io/sys/doc/ape.html)). Now APEX runs in amd64, [RISC-V](https://riscv.org/) and AArch64 are not implemented for now. It's C11 and POSIX.1-2008/IEEE Std 1003.1 compliant, and is built mainly with Clang, though it's suitable to be built with GCC too.
 
 This file is a quick list of instructions to get you started quickly.
 
@@ -31,14 +31,14 @@ It will build libap.a only. That is all that you need to compile ANSI/POSIX C pr
 
 You can build libap internal parts separately setting up APEX variable to top of the tree, OS and ARCH properly and typing make inside every directory of sources included (amd64, gen, math, plan9, posix, stdio, stdlib, mutibyte...).
 
-Once building is complete, you can test in Harvey (see its [wiki](https://github.com/Harvey-OS/harvey/wiki)).
+Once building process is complete, you can test it in Harvey (see its [wiki](https://github.com/Harvey-OS/harvey/wiki)).
 
-Rules and tricks to patching, committing or fixing code with GitHub pull-request method are the same like with Harvey's main repo. (One more time see Harvey's [wiki](https://github.com/Harvey-OS/harvey/wiki)).
+Rules and tricks for patching, committing or fixing code with GitHub pull-request method are the same like with Harvey's main repo. (One more time see Harvey's [wiki](https://github.com/Harvey-OS/harvey/wiki)).
 
 
 ### Running your programs
 
-You can use the ninep server to serving your APEX programs (see Harvey's [wiki](https://github.com/Harvey-OS/harvey/wiki)). In fact, you can put your APEX binaries wherever you want, into Harvey's tree or not. That includes other file servers, imported directories, binded or mounted directories, etc... Just ensure that you have in your Harvey's path the destination directory to your Harvey's APEX programs. Putting inside of one of the standard directories for binaries or using bind or mount.
+You can use the `ufs` file server that Harvey building process provided you, for serving your APEX programs (see Harvey's [wiki](https://github.com/Harvey-OS/harvey/wiki)). In fact, you can put your APEX binaries wherever you want, into Harvey's tree or not. That includes other file servers, imported directories, binded or mounted directories, etc... Just ensure that you have in your Harvey's path the destination directory to your Harvey's APEX programs. Putting inside of one of the standard directories for binaries or using bind or mount.
 
 Example:
 
@@ -66,6 +66,6 @@ Result:
 	Hello world from ANSI!
 
 
-As you can see, I have APEX repo in my home, under source/apex. Note that we used -L pointing to where I have Harvey's runtime libs in order to link against libc.a (-lc). Also look at those startup files explicitly indicated in command line: this task will be done for clang/gcc driver natively in Harvey (crti and crtn are por C++ constructors/destructors, not covered here for now), so for cross-compiling just try to make an script for yourself which could do this for you in Linux.
-That's all you need to compile ANSI programs for Harvey.
-After that I setup ninep and mounted my APEX repo in /apex, to test my hello world.
+As you can see, I have APEX repo in my home, under source/apex. Note that we used -L pointing to where I have Harvey's runtime libs in order to link against libc.a (-lc). Also look at those startup files explicitly indicated in command line: this task will be done for clang/gcc driver natively in Harvey (crt.i and crt.n are por C++ constructors/destructors, not covered here for now), so for cross-compiling just try to make an script for yourself which could do this for you in Linux.
+That's all you need to compile ANSI/POSIX programs for Harvey.
+After that I setup `ufs` and mounted my APEX repo in /apex, to test my `hello world`.
