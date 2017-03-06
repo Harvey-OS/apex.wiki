@@ -24,12 +24,16 @@ We use GitHub pull-request method for code-review as in Harvey main GitHub repos
 
 Assuming you cloned the repo in your machine, it's now all set. You can build the whole thing just by running
 
-	HARVEY=$HARVEY APEX=`pwd` OS=linux ARCH=amd64 make
+	HARVEY=$HARVEY APEX=`pwd` OS=linux ARCH=amd64 make lib
 
 which should take maybe less than a minute (assuming you set up $HARVEY to your Harvey tree).
 It will build `libap.a` only. That is all what you need to compile ANSI/POSIX C programs for Harvey.
 
 You can build libap internal parts separately setting up APEX variable to top of the tree, OS and ARCH properly and typing make inside every directory of sources included (amd64, gen, math, plan9, posix, stdio, stdlib, mutibyte...).
+
+For building basic programs shipped with APEX, awk troff, expr or pdksh, just type:
+
+	HARVEY=$HARVEY APEX=`pwd` OS=linux ARCH=amd64 make cmd
 
 Once building process is complete, you can test it in Harvey (see its [wiki](https://github.com/Harvey-OS/harvey/wiki)).
 
