@@ -4,16 +4,6 @@ This is an implementation and a certain kind of redesign over the old Plan 9 ANS
 
 This file is a quick list of instructions to get you started quickly.
 
-
-### Prerequisites
-
-To build APEX and play with it, you need to have git, Clang or GCC,
-binutils and (GNU) make installed. And of course, a running Harvey OS to use it.
-On a Debian, Ubuntu or other .deb system, you should be able to get going with
-
-	sudo aptitude install git build-essential
-
-
 ### Working with GitHub
 
 Before at all, you can clone the repo wherever you want, now APEX for Harvey is tree independent. So you needn't use anything like `$HARVEY/sys/src/apex` and its related `bin/lib/include` directories anymore.
@@ -22,7 +12,36 @@ We use GitHub pull-request method for code-review as in Harvey main GitHub repos
 
 - [Sending a patch](https://github.com/Harvey-OS/harvey/blob/master/CONTRIBUTING.md)
 
-Assuming you cloned the repo in your machine, it's now all set. You can build the whole thing just by running
+### Prerequisites
+
+To build APEX and play with it, you need to have git, Clang or GCC,
+binutils and (GNU) make installed. And of course, a running Harvey OS to use it.
+
+### Official support 
+_we test with Linux on every commit_
+#### Linux
+
+On a Debian, Ubuntu or other .deb system, you should be able to get going with
+
+	sudo aptitude install git build-essential
+
+### Experimental 
+_these aren't tested development platforms_
+#### FreeBSD
+##### (tested on 11.0-RELEASE-p7)
+
+If you are in a FreeBSD, you should do:
+
+ 	pkg install git go gcc6 clang38 bison gmake
+ 	export PATH=/usr/local/bin:$PATH
+
+In case you want to use gcc, this trick will be needed ensuring you use right flags for gcc 6:
+
+ 	ln -s /usr/local/bin/gcc6 /usr/bin/gcc-6
+
+### BUILD
+
+Assuming you cloned the repo in your machine, it's now all set. You can build now the library:
 
 	HARVEY=$HARVEY APEX=`pwd` OS=linux ARCH=amd64 make lib
 
@@ -36,6 +55,13 @@ For building basic programs shipped with APEX, awk troff, expr or pdksh, just ty
 	HARVEY=$HARVEY APEX=`pwd` OS=linux ARCH=amd64 make cmd
 
 Once building process is complete, you can test it in Harvey (see its [wiki](https://github.com/Harvey-OS/harvey/wiki)).
+
+If you are in a FreeBSD, you should do:
+
+	HARVEY=$HARVEY APEX=`pwd` OS=linux ARCH=amd64 gmake lib
+	HARVEY=$HARVEY APEX=`pwd` OS=linux ARCH=amd64 gmake cmd
+
+For all the stuff. As you can see, linux.inc file is very portable.
 
 Rules and tricks for patching, committing or fixing code with GitHub pull-request method are the same like with Harvey's main repo. (One more time see Harvey's [wiki](https://github.com/Harvey-OS/harvey/wiki)).
 
