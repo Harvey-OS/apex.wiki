@@ -28,16 +28,16 @@ On a Debian, Ubuntu or other .deb system, you should be able to get going with
 ### Experimental 
 _these aren't tested development platforms_
 #### FreeBSD
-##### (tested on 11.0-RELEASE-p7)
+##### (tested on 11.1-RELEASE-p4)
 
 If you are in a FreeBSD, you should do:
 
- 	pkg install git go gcc6 clang38 bison gmake
+ 	pkg install git go gcc7 clang4 bison gmake
  	export PATH=/usr/local/bin:$PATH
 
-In case you want to use gcc, this trick will be needed ensuring you use right flags for gcc 6:
+In case you want to use gcc, this trick will be needed ensuring you use right flags for gcc 7:
 
- 	ln -s /usr/local/bin/gcc6 /usr/bin/gcc-6
+ 	ln -s /usr/local/bin/gcc6 /usr/bin/gcc-7
 
 ### BUILD
 
