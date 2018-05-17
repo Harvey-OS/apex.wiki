@@ -28,7 +28,7 @@ On a Debian, Ubuntu or other .deb system, you should be able to get going with
 ### Experimental 
 _these aren't tested development platforms_
 #### FreeBSD
-##### (tested on 11.1-RELEASE-p4)
+##### (tested on 11.1-RELEASE-p10)
 
 If you are in a FreeBSD, you should do:
 
@@ -37,32 +37,33 @@ If you are in a FreeBSD, you should do:
 
 In case you want to use gcc, this trick will be needed ensuring you use right flags for gcc 7:
 
- 	ln -s /usr/local/bin/gcc6 /usr/bin/gcc-7
+ 	ln -s /usr/local/bin/gcc7 /usr/bin/gcc-7
 
 ### BUILD
 
-Assuming you cloned the repo in your machine, it's now all set. You can build now the library:
+Assuming you cloned the repo in your machine, it's now all set. You can build now the whole APEX:
 
-	HARVEY=$HARVEY APEX=`pwd` OS=linux ARCH=amd64 make
+	CC=gcc HARVEY=$HARVEY APEX=`pwd` OS=linux ARCH=amd64 make
 
 which should take around a minute (assuming you set up $HARVEY to your Harvey tree).
+Note that you can choose the compiler as in Harvey build process.
 It will build lib, startup files and some programs. That is all what you need to compile ANSI/POSIX C programs for Harvey.
 
 You can build libap internal parts separately setting up APEX variable to top of the tree, OS and ARCH properly and typing make inside every directory of sources included (amd64, gen, math, plan9, posix, stdio, stdlib, mutibyte...).
 
 For building only basic programs shipped with APEX, awk troff, expr or pdksh, just type:
 
-	HARVEY=$HARVEY APEX=`pwd` OS=linux ARCH=amd64 make cmd
+	CC=gcc HARVEY=$HARVEY APEX=`pwd` OS=linux ARCH=amd64 make cmd
 
 For building only APEX lib and related:
 
-	HARVEY=$HARVEY APEX=`pwd` OS=linux ARCH=amd64 make lib
+	CC=gcc HARVEY=$HARVEY APEX=`pwd` OS=linux ARCH=amd64 make lib
 
 Once building process is complete, you can test it in Harvey (see its [wiki](https://github.com/Harvey-OS/harvey/wiki)).
 
 If you are in a FreeBSD, you should do:
 
-	HARVEY=$HARVEY APEX=`pwd` OS=linux ARCH=amd64 gmake
+	CC=gcc HARVEY=$HARVEY APEX=`pwd` OS=linux ARCH=amd64 gmake
 
 For all the stuff. As you can see, linux.inc file is very portable. Also follow the same rules for separated lib/cmd build.
 
