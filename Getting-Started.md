@@ -23,12 +23,12 @@ _we test with Linux on every commit_
 
 On a Debian, Ubuntu or other .deb system, you should be able to get going with
 
-	sudo aptitude install git build-essential
+	sudo apt install git build-essential
 
 ### Experimental 
 _these aren't tested development platforms_
 #### FreeBSD
-##### (tested on 11.1-RELEASE-p10)
+##### (regulary tested with latest release version)
 
 If you are in a FreeBSD, you should do:
 
