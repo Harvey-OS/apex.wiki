@@ -1,6 +1,6 @@
 ###  What is this
 
-This is an implementation and a certain kind of redesign over the old Plan 9 ANSI/POSIX Environment ([APE](http://9p.io/sys/doc/ape.html)). Now APEX runs in amd64, [RISC-V](https://riscv.org/) and AArch64 are not implemented for now. It's C11 and POSIX.1-2008/IEEE Std 1003.1 compliant, and is built mainly with GCC, though it's suitable to be built with Clang too.
+This is an implementation and a certain kind of redesign over the old Plan 9 ANSI/POSIX Environment ([APE](http://9p.io/sys/doc/ape.html)). It's C11 and POSIX.1-2008/IEEE Std 1003.1 compliant, and is built mainly with GCC, though it's suitable to be built with Clang too.
 
 This file is a quick list of instructions to get you started quickly.
 
