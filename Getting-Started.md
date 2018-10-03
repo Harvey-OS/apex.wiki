@@ -102,7 +102,7 @@ Result:
 	Hello world from ANSI!
 
 
-As you can see, I have APEX repo in my home, under source/apex. Note that we used `-L` pointing to where I have Harvey's runtime libs in order to link against `libc.a` (-lc). Also look at those startup files explicitly indicated in command line: this task will be done for clang/gcc driver natively in Harvey (crt.i and crt.n are por C++ constructors/destructors, not covered here for now), so for cross-compiling just try to make an script for yourself which could do this for you in Linux.
+As you can see, I have APEX repo in my home, under source/apex. Note that we used `-L` pointing to where I have Harvey's runtime libs in order to link against `libc.a` (`-lc`). Also look at those startup files explicitly indicated in command line: this task will be done for clang/gcc driver natively in Harvey (crt.i and crt.n are por C++ constructors/destructors, not covered here for now), so for cross-compiling just try to make an script for yourself which could do this for you in Linux.
 Also all that `-D_FOO` defined are guards from ANSI headers that native compilers will have, but linux compiler hasn't. So for now you need to explicitly indicate them.
 That's all you need to compile ANSI/POSIX programs for Harvey.
 After that I setup `ufs` and mounted my APEX repo in `/apex`, to test my `hello world`.
@@ -114,8 +114,8 @@ This ensures an stable path for internals in compilers which need fixed ways for
 
 - Also, for keeping some order, **programs maintained by Harvey team** like awk, troff, expr, etc, will be placed as sources in `/apex/cmd` and the binaries under `/apex/$arch/bin`, placing dependent libs if it would be needed in `/apex/$arch/libs`. Into the last, you'll find there startup files for compilers and the `libap.a` library once APEX was built.
 
-- Ports and toolchains are usually very dependents of the normal Unix hierarchical file system for many reasons, so the convention for ports will be that all of them will reside under `/apex/ports`. Under it, one can find `/etc, /share, /usr` and all of those usual directories in what this kind of programs from Unix world like for living. This will do easier making a tool for package management, and maintaning the ports themselves: less params in the setup of everyone.
+- Ports and toolchains are usually very dependents of the normal Unix hierarchical file system for many reasons, so the convention for ports will be that all of them will reside under `/apex/ports`. Under it, one can find `/etc, /share, /usr` and all of those usual directories in what this kind of programs from UNIX world like for living. This will do easier making a tool for package management, and maintaning the ports themselves: less params in the setup of everyone.
 
 -----
-As mentioned before, if one would want to remove APEX and friends nuding Harvey to its pure beauty, with this conventions just deleting `/apex` would be enough for having the system base again.
+As mentioned before, if one would want to remove APEX and friends nuding Harvey to its pure beauty, with this conventions just deleting `/apex` would be enough for having the base system again.
 
