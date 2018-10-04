@@ -25,8 +25,6 @@ On a Debian, Ubuntu or other .deb system, you should be able to get going with
 
 	sudo apt install git build-essential
 
-### Experimental 
-_these aren't tested development platforms_
 #### FreeBSD
 ##### (regulary tested with latest release version)
 
