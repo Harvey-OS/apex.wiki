@@ -30,7 +30,7 @@ On a Debian, Ubuntu or other .deb system, you should be able to get going with
 
 If you are in a FreeBSD, you should do:
 
- 	pkg install git go clang4 bison gmake
+ 	pkg install git go clang bison gmake
  	export PATH=/usr/local/bin:$PATH
 
 ### BUILD
