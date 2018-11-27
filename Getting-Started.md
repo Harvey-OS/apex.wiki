@@ -37,7 +37,7 @@ If you are in a FreeBSD, you should do:
 
 Assuming you cloned the repo in your machine, it's now all set. You can build now the whole APEX:
 
-	CC=gcc HARVEY=$HARVEY APEX=`pwd` OS=linux ARCH=amd64 make
+	cd src; CC=gcc HARVEY=$HARVEY APEX=`pwd` OS=linux ARCH=amd64 make
 
 which should take around a minute (assuming you set up $HARVEY to your Harvey tree).
 Note that you can choose the compiler as in Harvey build process.
@@ -45,7 +45,7 @@ It will build lib, startup files and some programs. That is all what you need to
 
 You can build libap internal parts separately setting up APEX variable to top of the tree, OS and ARCH properly and typing make inside every directory of sources included (amd64, gen, math, plan9, posix, stdio, stdlib, mutibyte...).
 
-For building only basic programs shipped with APEX, awk troff, expr or pdksh, just type:
+For building only basic programs shipped with APEX, awk troff, expr or pdksh, assuming you're into `apex/src` dir, just type:
 
 	CC=gcc HARVEY=$HARVEY APEX=`pwd` OS=linux ARCH=amd64 make cmd
 
@@ -106,9 +106,9 @@ After that I setup `ufs` and mounted my APEX repo in `/apex`, to test my `hello 
 - Conventions for now, and with those GCC and Clang for Harvey are being built natively, is that **inside Harvey** APEX resides at top of the file system: that's `/apex`.
 This ensures an stable path for internals in compilers which need fixed ways for finding subprograms like ld, as, etc... **it's not an APEX issue, instead it's a requierement of toolchains**.
 
-- Also, for keeping some order, **programs maintained by Harvey team** like awk, troff, expr, etc, will be placed as sources in `/apex/cmd` and the binaries under `/apex/$arch/bin`, placing dependent libs if it would be needed in `/apex/$arch/libs`. Into the last, you'll find there startup files for compilers and the `libap.a` library once APEX was built.
+- Also, for keeping some order, **programs maintained by Harvey team** like awk, troff, expr, etc, will be placed as sources in `/apex/src/cmd` and the binaries under `/apex/$arch/bin`, placing dependent libs if it would be needed in `/apex/$arch/libs`. Into the last, you'll find there startup files for compilers and the `libap.a` library once APEX was built.
 
-- Ports and toolchains are usually very dependents of the normal UNIX hierarchical file system for many reasons, so the convention for ports will be that all of them will reside under `/apex/ports`. Under it, one can find `/etc, /share, /usr` and all of those usual directories in what this kind of programs from UNIX world like for living. This will do easier making a tool for package management, and maintaning the ports themselves: less params in the setup of everyone.
+- Ports and toolchains are usually very dependents of the normal UNIX hierarchical file system for many reasons, so the convention for source ports will be that all of them will reside under `/apex/src/ports`. Under `$arch` (`/apex/amd64` in this case) you'll find `/etc, /share, /lib, /bin` and all of those usual directories in what this kind of programs from UNIX world like for living. This will do easier making a tool for package management, and maintaning the ports themselves: less params in the setup of everyone.
 
 -----
 As mentioned before, if one would want to remove APEX and friends nuding Harvey to its pure beauty, with this conventions just deleting `/apex` would be enough for having the base system again.
