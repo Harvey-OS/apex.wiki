@@ -37,7 +37,7 @@ If you are in a FreeBSD, you should do:
 
 Assuming you cloned the repo in your machine, it's now all set. You can build now the whole APEX:
 
-	cd src; CC=gcc HARVEY=$HARVEY APEX=`pwd` OS=linux ARCH=amd64 make
+	cd src; CC=gcc HARVEY=$HARVEY APEX=$(dirname `pwd`) OS=linux ARCH=amd64 make
 
 which should take around a minute (assuming you set up $HARVEY to your Harvey tree).
 Note that you can choose the compiler as in Harvey build process.
@@ -47,17 +47,17 @@ You can build libap internal parts separately setting up APEX variable to top of
 
 For building only basic programs shipped with APEX, awk troff, expr or pdksh, assuming you're into `apex/src` dir, just type:
 
-	CC=gcc HARVEY=$HARVEY APEX=`pwd` OS=linux ARCH=amd64 make cmd
+	CC=gcc HARVEY=$HARVEY APEX=$(dirname `pwd`) OS=linux ARCH=amd64 make cmd
 
 For building only APEX lib and related:
 
-	CC=gcc HARVEY=$HARVEY APEX=`pwd` OS=linux ARCH=amd64 make lib
+	CC=gcc HARVEY=$HARVEY APEX=$(dirname `pwd`) OS=linux ARCH=amd64 make lib
 
 Once building process is complete, you can test it in Harvey (see its [wiki](https://github.com/Harvey-OS/harvey/wiki)).
 
 If you are in a FreeBSD, you should do:
 
-	CC=gcc HARVEY=$HARVEY APEX=`pwd` OS=linux ARCH=amd64 gmake
+	CC=gcc HARVEY=$HARVEY APEX=$(dirname `pwd`) OS=linux ARCH=amd64 gmake
 
 For all the stuff. As you can see, linux.inc file is very portable. Also follow the same rules for separated lib/cmd build.
 
